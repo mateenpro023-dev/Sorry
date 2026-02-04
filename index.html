@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Umamah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Patrick Hand", cursive;
+}
+
+/* Light pink aesthetic bg */
+body {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255,190,220,.4), transparent 45%),
+    radial-gradient(circle at 75% 70%, rgba(255,210,230,.45), transparent 50%),
+    linear-gradient(180deg, #ffd6e8, #f7c1da);
+}
+
+/* Paper base */
+.paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  max-width: 88%;
+  background: #fffdf8;
+  padding: 34px 30px;
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  line-height: 1.7;
+  box-shadow: 0 30px 60px rgba(0,0,0,.35);
+  clip-path: polygon(
+    2% 0%, 98% 1%, 100% 6%, 99% 96%,
+    95% 100%, 5% 99%, 0% 94%, 1% 4%
+  );
+  transition: 1.2s ease;
+}
+
+/* Torn + rusted */
+.paper.torn {
+  filter: sepia(0.8) contrast(1.2);
+  transform: translate(-50%, -80%) rotate(25deg) scale(0.85);
+  opacity: 0;
+}
+
+/* Button */
+button {
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #f39abf;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+button:hover {
+  background: #ee7cab;
+}
+
+/* Second note */
+#sorryNote {
+  opacity: 0;
+  transform: translate(-50%, 60%) scale(.9);
+}
+
+#sorryNote.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition: 1.4s ease;
+}
+
+h2 {
+  text-align: center;
+}
+
+.sorry-text {
+  text-align: center;
+  font-size: 42px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST NOTE -->
+<div class="paper" id="note1">
+  <h2>For Umamah 🤍</h2>
+  <p>
+    Umamah, this little note is something I wanted to give you from the heart.
+    Jab tum se baat hoti hai, duniya thori si soft aur peaceful lagti hai. Tumhari
+    presence hi kaafi hoti hai din ko better banane ke liye. Jo bhi ho, jo bhi hua,
+    bas yeh yaad rakhna ke you genuinely matter to me.
+  </p>
+  <div style="text-align:center;">
+    <button onclick="tearNote()">Next</button>
+  </div>
+</div>
+
+<!-- SECOND NOTE -->
+<div class="paper" id="sorryNote">
+  <div class="sorry-text">I AM<br>SORRYY!!</div>
+</div>
+
+<script>
+function tearNote() {
+  const note1 = document.getElementById("note1");
+  const note2 = document.getElementById("sorryNote");
+
+  note1.classList.add("torn");
+
+  setTimeout(() => {
+    note1.style.display = "none";
+    note2.classList.add("show");
+  }, 1200);
+}
+</script>
+
+</body>
+</html>
